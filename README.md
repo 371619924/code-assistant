@@ -48,12 +48,3 @@ The issue-only arm used **14 drafts**, including six repairs. The contextual arm
 
 The seeded Thompson-sampling experiment reuses the captured rewards for both arms. It updates only the arm selected at each decision. It averaged **2.535 full passes per eight-task episode** over 200 shuffled episodes, while a fixed contextual policy passed four tasks in the same trace. This exercise demonstrates exploration and posterior updates on a known reward table.
 
-## Interview discussion
-
-**Why use a paired design?** Both arms face the same functions and are judged by the same checks, so task difficulty is shared. The context condition introduces the contract text through MCP. The result estimates the effect of having that text. The host fetches the contract and inserts its text in the prompt. The held-out cases include rules stated only in the contract. A length-matched but irrelevant contract would be a useful control.
-
-**Why count both assertions and fully passing tasks?** Assertion totals expose partial progress. Full-task pass counts require every held-out behavior to work. The release queue also requires the final public check because a hidden-only success can still violate the public example. The slug case demonstrates why one public pass gives weak evidence.
-
-**How do you know the reviewer can trust the results?** Both reporting commands replay the saved function against the fixture checks. The tests cover inconsistent public and held-out evidence, invalid retry sequences, missing pairs, fingerprint mismatches, and a task regression hidden by unchanged totals. An integration test uses actual MCP stdio and a deterministic HTTP stub to exercise a failed public draft, feedback, a successful repair, and held-out validation.
-
-**What would you improve before using this on real repositories?** Start with a larger, independently held-out task set and assess correctness at the task level. Measure end-to-end time. Use stronger isolated execution for repository code. Report confidence intervals as well as the paired test, and compare the bandit against fixed policies on new tasks before relying on it for routing.
