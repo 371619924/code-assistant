@@ -1,0 +1,58 @@
+[
+  {
+    "id":"slug", "signature":"normalize_slug(value)", "args":["value"],
+    "issue":"Normalize a user-entered slug using normalize_slug(value).",
+    "contract":"Strip leading and trailing whitespace; lowercase the result; replace each space and each underscore with a hyphen. Preserve repeated hyphens and return an empty string for blank input.",
+    "public":[[[" Hello_World "],"hello-world"]],
+    "hidden":[[[" Foo  BAR "],"foo--bar"],[["  "],""],[["already--good"],"already--good"],[["_X_"],"-x-"]]
+  },
+  {
+    "id":"issue-key", "signature":"format_issue_key(prefix, number)", "args":["prefix","number"],
+    "issue":"Format a consistent issue key with format_issue_key(prefix, number).",
+    "contract":"Strip and uppercase prefix; use TASK for a blank prefix. Append a hyphen and the decimal number left-padded to at least four digits with zeros. Inputs use nonnegative numbers.",
+    "public":[[[" bug ",34],"BUG-0034"]],
+    "hidden":[[["  ",7],"TASK-0007"],[["a",10000],"A-10000"],[["Rq",0],"RQ-0000"],[["x",999],"X-0999"]]
+  },
+  {
+    "id":"priority", "signature":"event_priority(severity, retries)", "args":["severity","retries"],
+    "issue":"Implement the incident dashboard's event_priority(severity, retries) helper.",
+    "contract":"Normalize severity using strip and lowercase; high has base 8, medium has base 4 and all others have base 1. Add the retry count after clamping it between 0 and 3.",
+    "public":[[["high",1],9]],
+    "hidden":[[[" Medium ",2],6],[["minor",-1],1],[["HIGH",7],11],[["UNKNOWN",3],4]]
+  },
+  {
+    "id":"retry", "signature":"should_retry(code, attempt)", "args":["code","attempt"],
+    "issue":"Implement should_retry(code, attempt) for the delivery worker.",
+    "contract":"Retry only HTTP 429 or status codes from 500 through 599, and only when the attempt number is between 0 and 2 inclusive.",
+    "public":[[[429,1],true]],
+    "hidden":[[[503,2],true],[[600,1],false],[[500,3],false],[[429,-1],false]]
+  },
+  {
+    "id":"bucket", "signature":"bucket_count(count)", "args":["count"],
+    "issue":"Label a count for the report with bucket_count(count).",
+    "contract":"Return 'none' if count is zero or negative, 'small' from 1 to 9, 'medium' from 10 to 99, and 'large' for 100 or more.",
+    "public":[[[5],"small"]],
+    "hidden":[[[0],"none"],[[-3],"none"],[[10],"medium"],[[100],"large"]]
+  },
+  {
+    "id":"remaining", "signature":"minutes_remaining(deadline, elapsed)", "args":["deadline","elapsed"],
+    "issue":"Implement minutes_remaining(deadline, elapsed) for the scheduler.",
+    "contract":"Both inputs are in seconds. Return the nonnegative remaining number of full minutes using floor division. A negative elapsed value should be treated as zero.",
+    "public":[[[180,1],2]],
+    "hidden":[[[60,-15],1],[[59,0],0],[[145,25],2],[[5,10],0]]
+  },
+  {
+    "id":"status", "signature":"normalize_status(status)", "args":["status"],
+    "issue":"Map a publisher's status string with normalize_status(status).",
+    "contract":"Strip whitespace and lowercase. Map 'done' and 'complete' to 'closed'; map 'open' and 'reopened' to 'active'. All other values become 'unknown'.",
+    "public":[[[" Done "],"closed"]],
+    "hidden":[[["REOPENED"],"active"],[["complete"],"closed"],[[""],"unknown"],[["pending"],"unknown"]]
+  },
+  {
+    "id":"delay", "signature":"retry_delay(attempt)", "args":["attempt"],
+    "issue":"Implement the scheduler helper retry_delay(attempt).",
+    "contract":"Return a linear delay in seconds: clamp attempt to 0 through 4 inclusive, multiply it by 2 and then add 1.",
+    "public":[[[1],3]],
+    "hidden":[[[0],1],[[4],9],[[9],9],[[-5],1]]
+  }
+]

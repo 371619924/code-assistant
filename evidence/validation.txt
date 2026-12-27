@@ -1,0 +1,33 @@
+Local Linux/Python 3.12 run. Qwen2.5-Coder 1.5B, CPU, temperature zero.
+Live generation repeated before and after adding resource limits; all held-out outcomes matched.
+
+test_complete_hidden_contract (test_harness.CandidateTests.test_complete_hidden_contract) ... ok
+test_gate_separates_public_and_held_out (test_harness.CandidateTests.test_gate_separates_public_and_held_out) ... ok
+test_missing_pair_fails_gate (test_harness.CandidateTests.test_missing_pair_fails_gate) ... ok
+test_only_optional_arm_receives_contract (test_harness.CandidateTests.test_only_optional_arm_receives_contract) ... ok
+test_paired_statistics_and_replay_are_seeded (test_harness.CandidateTests.test_paired_statistics_and_replay_are_seeded) ... ok
+test_reject_nonconforming_candidate (test_harness.CandidateTests.test_reject_nonconforming_candidate) ... ok
+test_worker_rejects_resource_exhaustion (test_harness.CandidateTests.test_worker_rejects_resource_exhaustion) ... ok
+test_round_trip_rejects_cross_task_context (test_harness.MCPTests.test_round_trip_rejects_cross_task_context) ... /tmp/indg-ai/venv/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type CallToolRequest
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.900s
+
+OK
+
+Re-executed paired report
+{
+  "paired_tasks": 8,
+  "tasks_passed": {
+    "issue_only": 0,
+    "mcp_contract": 4
+  },
+  "mcp_only_passes": 4,
+  "issue_only_passes": 0
+}

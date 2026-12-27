@@ -1,0 +1,45 @@
+import unittest
+
+from release_review import metadata, no_task_regression
+
+
+def example():
+    return {
+        "task_id": "slug", "arm": "mcp_contract",
+        "attempts": [{"candidate": "private fixture source", "prompt": "private fixture prompt",
+                      "public": {"valid": True, "passed": 1, "total": 1}, "generation_ms": 250}],
+        "hidden": {"valid": True, "passed": 4, "total": 4, "failures": []},
+    }
+
+
+class ReleaseReviewTests(unittest.TestCase):
+    def test_telemetry_excludes_source_prompt_and_held_out_inputs(self):
+        row = metadata(example())
+        self.assertEqual(row["generation_ms"], 250)
+        self.assertEqual(row["status"], "ready_for_human_review")
+        for private in ("source", "candidate", "prompt", "failures", "hidden"):
+            self.assertNotIn(private, row)
+
+    def test_public_only_pass_goes_to_revision(self):
+        case = example()
+        case["hidden"]["passed"] = 3
+        row = metadata(case)
+        self.assertTrue(row["public_pass_hidden_fail"])
+        self.assertEqual(row["status"], "revision_required")
+
+    def test_unavailable_checks_are_not_ready(self):
+        case = example()
+        case["hidden"]["valid"] = False
+        d = metadata(case)
+        self.assertEqual(d["status"], "checks_incomplete")
+
+    def test_task_level_regression_can_be_hidden_by_unchanged_totals(self):
+        original = metadata(example())
+        newly_passing = {**original, "task_id": "delay"}
+        formerly_passing = {**original, "status": "revision_required"}
+        with self.assertRaisesRegex(ValueError, "slug"):
+            no_task_regression([newly_passing, formerly_passing], [original])
+
+
+if __name__ == "__main__":
+    unittest.main()

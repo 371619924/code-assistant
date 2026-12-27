@@ -1,0 +1,7 @@
+{
+  "name": "delivery-harness-local-model",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {"node-llama-cpp": "3.22.4"}
+}

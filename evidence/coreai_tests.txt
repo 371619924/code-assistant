@@ -1,0 +1,23 @@
+test_complete_hidden_contract (test_harness.CandidateTests.test_complete_hidden_contract) ... ok
+test_gate_separates_public_and_held_out (test_harness.CandidateTests.test_gate_separates_public_and_held_out) ... ok
+test_missing_pair_fails_gate (test_harness.CandidateTests.test_missing_pair_fails_gate) ... ok
+test_only_optional_arm_receives_contract (test_harness.CandidateTests.test_only_optional_arm_receives_contract) ... ok
+test_paired_statistics_and_replay_are_seeded (test_harness.CandidateTests.test_paired_statistics_and_replay_are_seeded) ... ok
+test_reject_nonconforming_candidate (test_harness.CandidateTests.test_reject_nonconforming_candidate) ... ok
+test_worker_rejects_resource_exhaustion (test_harness.CandidateTests.test_worker_rejects_resource_exhaustion) ... ok
+test_round_trip_rejects_cross_task_context (test_harness.MCPTests.test_round_trip_rejects_cross_task_context) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:47: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(
+Processing request of type CallToolRequest
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+ok
+test_public_only_pass_goes_to_revision (test_release_review.ReleaseReviewTests.test_public_only_pass_goes_to_revision) ... ok
+test_task_level_regression_can_be_hidden_by_unchanged_totals (test_release_review.ReleaseReviewTests.test_task_level_regression_can_be_hidden_by_unchanged_totals) ... ok
+test_telemetry_excludes_source_prompt_and_held_out_inputs (test_release_review.ReleaseReviewTests.test_telemetry_excludes_source_prompt_and_held_out_inputs) ... ok
+test_unavailable_checks_are_not_ready (test_release_review.ReleaseReviewTests.test_unavailable_checks_are_not_ready) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.153s
+
+OK
