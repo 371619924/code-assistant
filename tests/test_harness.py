@@ -88,6 +88,9 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                 await session.initialize()
                 actual = unpack(await session.call_tool("get_contract", {"task_id":"delay"}))
                 self.assertEqual(actual["contract"], TASKS["delay"]["contract"])
+                # Fetching over MCP and embedding directly give the model the same prompt.
+                self.assertEqual(build_prompt(TASKS["delay"], actual["contract"]),
+                                 build_prompt(TASKS["delay"], TASKS["delay"]["contract"]))
                 denied = await session.call_tool("get_contract", {"task_id":"retry"})
                 self.assertTrue(denied.isError)
                 result = unpack(await session.call_tool("run_public_checks", {

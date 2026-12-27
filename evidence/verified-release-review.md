@@ -13,6 +13,8 @@ Replayed 8 tasks under both arms. The results cover the fixed synthetic fixtures
 | Captured p95 generation time (ms) | 6,468 | 8,230 |
 
 Only the MCP arm fully passed on 4 paired tasks. Only the issue-only arm fully passed on 0.
+Exact two-sided McNemar p = 0.125 on full-task passes.
+Both arms build the prompt in the host, so the difference reflects the contract text, not MCP as a transport.
 The captured latency measures model generation time, including any repair. With eight samples per arm, the nearest-rank p95 is the largest observation.
 
 ## Human review queue

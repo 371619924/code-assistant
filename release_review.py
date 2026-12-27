@@ -3,7 +3,7 @@
 import argparse
 from collections import Counter
 import json
-from math import ceil, isfinite
+from math import ceil, comb, isfinite
 from pathlib import Path
 
 from check_gate import compare_baseline, load_baseline, require_ready_tasks, review_status, verify_report
@@ -59,6 +59,13 @@ def summarize(rows):
     return output
 
 
+def exact_paired_p(left_only, right_only):
+    """Two-sided exact McNemar test on the tasks that only one arm passed."""
+    discordant = left_only + right_only
+    tail = sum(comb(discordant, k) for k in range(min(left_only, right_only) + 1))
+    return min(1.0, 2 * tail / 2**discordant)
+
+
 def markdown(payload):
     rows = payload["queue"]
     paired = payload["paired_results"]
@@ -90,6 +97,8 @@ def markdown(payload):
     lines += [
         "",
         f"Only the MCP arm fully passed on {context_wins} paired tasks. Only the issue-only arm fully passed on {issue_wins}.",
+        f"Exact two-sided McNemar p = {payload['paired_exact_p']:.3f} on full-task passes.",
+        "Both arms build the prompt in the host, so the difference reflects the contract text, not MCP as a transport.",
         "The captured latency measures model generation time, including any repair. With eight samples per arm, the nearest-rank p95 is the largest observation.",
         "",
         "## Human review queue",
@@ -132,6 +141,9 @@ def build_review(path, baseline=None):
         },
         "summary": summarize(rows),
         "paired_results": report["summary"],
+        "paired_exact_p": exact_paired_p(
+            report["summary"]["mcp_only_passes"], report["summary"]["issue_only_passes"]
+        ),
         "offline_thompson_replay": report["offline_thompson_replay"],
         "baseline": comparison,
         "queue": rows,

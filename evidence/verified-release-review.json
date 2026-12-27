@@ -43,6 +43,7 @@
     "mcp_only_passes": 4,
     "issue_only_passes": 0
   },
+  "paired_exact_p": 0.125,
   "offline_thompson_replay": {
     "episodes": 200,
     "mean_reward": 2.535,
