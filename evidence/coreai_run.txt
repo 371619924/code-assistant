@@ -1,0 +1,23 @@
+{
+  "issue_only": {
+    "runs": 8,
+    "held_out_assertions_passed": 10,
+    "held_out_assertions_total": 32,
+    "public_pass_hidden_fail": 3,
+    "statuses": {
+      "revision_required": 8
+    },
+    "p95_generation_ms": 6468
+  },
+  "mcp_contract": {
+    "runs": 8,
+    "held_out_assertions_passed": 24,
+    "held_out_assertions_total": 32,
+    "public_pass_hidden_fail": 3,
+    "statuses": {
+      "revision_required": 4,
+      "ready_for_human_review": 4
+    },
+    "p95_generation_ms": 8230
+  }
+}

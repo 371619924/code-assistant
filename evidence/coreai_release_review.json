@@ -1,0 +1,188 @@
+{
+  "scope": "paired fixture replay; no deployment or automated approval",
+  "summary": {
+    "issue_only": {
+      "runs": 8,
+      "held_out_assertions_passed": 10,
+      "held_out_assertions_total": 32,
+      "public_pass_hidden_fail": 3,
+      "statuses": {
+        "revision_required": 8
+      },
+      "p95_generation_ms": 6468
+    },
+    "mcp_contract": {
+      "runs": 8,
+      "held_out_assertions_passed": 24,
+      "held_out_assertions_total": 32,
+      "public_pass_hidden_fail": 3,
+      "statuses": {
+        "revision_required": 4,
+        "ready_for_human_review": 4
+      },
+      "p95_generation_ms": 8230
+    }
+  },
+  "queue": [
+    {
+      "task_id": "slug",
+      "arm": "issue_only",
+      "attempts": 2,
+      "generation_ms": 2952,
+      "held_out_passed": 3,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": false,
+      "status": "revision_required"
+    },
+    {
+      "task_id": "slug",
+      "arm": "mcp_contract",
+      "attempts": 1,
+      "generation_ms": 1675,
+      "held_out_passed": 2,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": true,
+      "status": "revision_required"
+    },
+    {
+      "task_id": "issue-key",
+      "arm": "mcp_contract",
+      "attempts": 2,
+      "generation_ms": 5682,
+      "held_out_passed": 0,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": false,
+      "status": "revision_required"
+    },
+    {
+      "task_id": "issue-key",
+      "arm": "issue_only",
+      "attempts": 2,
+      "generation_ms": 2914,
+      "held_out_passed": 0,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": false,
+      "status": "revision_required"
+    },
+    {
+      "task_id": "priority",
+      "arm": "issue_only",
+      "attempts": 2,
+      "generation_ms": 6468,
+      "held_out_passed": 0,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": false,
+      "status": "revision_required"
+    },
+    {
+      "task_id": "priority",
+      "arm": "mcp_contract",
+      "attempts": 2,
+      "generation_ms": 8230,
+      "held_out_passed": 4,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": false,
+      "status": "ready_for_human_review"
+    },
+    {
+      "task_id": "retry",
+      "arm": "mcp_contract",
+      "attempts": 1,
+      "generation_ms": 2372,
+      "held_out_passed": 3,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": true,
+      "status": "revision_required"
+    },
+    {
+      "task_id": "retry",
+      "arm": "issue_only",
+      "attempts": 1,
+      "generation_ms": 1238,
+      "held_out_passed": 2,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": true,
+      "status": "revision_required"
+    },
+    {
+      "task_id": "bucket",
+      "arm": "issue_only",
+      "attempts": 2,
+      "generation_ms": 5285,
+      "held_out_passed": 2,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": true,
+      "status": "revision_required"
+    },
+    {
+      "task_id": "bucket",
+      "arm": "mcp_contract",
+      "attempts": 1,
+      "generation_ms": 2878,
+      "held_out_passed": 4,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": false,
+      "status": "ready_for_human_review"
+    },
+    {
+      "task_id": "remaining",
+      "arm": "mcp_contract",
+      "attempts": 1,
+      "generation_ms": 1928,
+      "held_out_passed": 3,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": true,
+      "status": "revision_required"
+    },
+    {
+      "task_id": "remaining",
+      "arm": "issue_only",
+      "attempts": 1,
+      "generation_ms": 1244,
+      "held_out_passed": 3,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": true,
+      "status": "revision_required"
+    },
+    {
+      "task_id": "status",
+      "arm": "issue_only",
+      "attempts": 2,
+      "generation_ms": 4038,
+      "held_out_passed": 0,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": false,
+      "status": "revision_required"
+    },
+    {
+      "task_id": "status",
+      "arm": "mcp_contract",
+      "attempts": 1,
+      "generation_ms": 3380,
+      "held_out_passed": 4,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": false,
+      "status": "ready_for_human_review"
+    },
+    {
+      "task_id": "delay",
+      "arm": "mcp_contract",
+      "attempts": 1,
+      "generation_ms": 2021,
+      "held_out_passed": 4,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": false,
+      "status": "ready_for_human_review"
+    },
+    {
+      "task_id": "delay",
+      "arm": "issue_only",
+      "attempts": 2,
+      "generation_ms": 2112,
+      "held_out_passed": 0,
+      "held_out_total": 4,
+      "public_pass_hidden_fail": false,
+      "status": "revision_required"
+    }
+  ]
+}

@@ -1,0 +1,924 @@
+{
+  "summary": {
+    "paired_tasks": 8,
+    "tasks_passed": {
+      "issue_only": 0,
+      "mcp_contract": 4
+    },
+    "mcp_only_passes": 4,
+    "issue_only_passes": 0,
+    "offline_thompson_replay": {
+      "episodes": 200,
+      "mean_reward": 2.535,
+      "choices": {
+        "issue_only": 535,
+        "mcp_contract": 1065
+      },
+      "reward": "One only when every held-out check passes; posterior updates use selected arms only"
+    }
+  },
+  "runs": [
+    {
+      "task_id": "slug",
+      "arm": "issue_only",
+      "calls": [
+        "run_public_checks",
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def normalize_slug(value):\n    return value.strip().lower().replace(' ', '-')",
+          "public": {
+            "passed": 0,
+            "total": 1,
+            "valid": true,
+            "failures": [
+              {
+                "input": [
+                  " Hello_World "
+                ],
+                "expected": "hello-world",
+                "actual": "'hello_world'"
+              }
+            ]
+          },
+          "generation_ms": 1577,
+          "prompt_tokens": 46,
+          "output_tokens": 20
+        },
+        {
+          "candidate": "def normalize_slug(value):\n    return value.strip().lower().replace(' ', '-')",
+          "public": {
+            "passed": 0,
+            "total": 1,
+            "valid": true,
+            "failures": [
+              {
+                "input": [
+                  " Hello_World "
+                ],
+                "expected": "hello-world",
+                "actual": "'hello_world'"
+              }
+            ]
+          },
+          "generation_ms": 1375,
+          "prompt_tokens": 99,
+          "output_tokens": 20
+        }
+      ],
+      "hidden": {
+        "passed": 3,
+        "total": 4,
+        "valid": true,
+        "failures": [
+          {
+            "input": [
+              "_X_"
+            ],
+            "expected": "-x-",
+            "actual": "'_x_'"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "slug",
+      "arm": "mcp_contract",
+      "calls": [
+        "get_contract",
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def normalize_slug(value):\n    return value.strip().lower().replace(' ', '-').replace('_', '-').replace('--', '-')",
+          "public": {
+            "passed": 1,
+            "total": 1,
+            "valid": true,
+            "failures": []
+          },
+          "generation_ms": 1675,
+          "prompt_tokens": 84,
+          "output_tokens": 29
+        }
+      ],
+      "hidden": {
+        "passed": 2,
+        "total": 4,
+        "valid": true,
+        "failures": [
+          {
+            "input": [
+              " Foo  BAR "
+            ],
+            "expected": "foo--bar",
+            "actual": "'foo-bar'"
+          },
+          {
+            "input": [
+              "already--good"
+            ],
+            "expected": "already--good",
+            "actual": "'already-good'"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "issue-key",
+      "arm": "mcp_contract",
+      "calls": [
+        "get_contract",
+        "run_public_checks",
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def format_issue_key(prefix, number):\n    if prefix == 'TASK':\n        return f'TASK-{number:04d}'\n    else:\n        return f'{prefix}-{number:04d}'",
+          "public": {
+            "passed": 0,
+            "total": 1,
+            "valid": true,
+            "failures": [
+              {
+                "input": [
+                  " bug ",
+                  34
+                ],
+                "expected": "BUG-0034",
+                "actual": "' bug -0034'"
+              }
+            ]
+          },
+          "generation_ms": 2901,
+          "prompt_tokens": 96,
+          "output_tokens": 46
+        },
+        {
+          "candidate": "def format_issue_key(prefix, number):\n    if prefix == \"TASK\":\n        return f\"{prefix}-{number:04d}\"\n    else:\n        return f\"{prefix}-{number:04d}\"",
+          "public": {
+            "passed": 0,
+            "total": 1,
+            "valid": true,
+            "failures": [
+              {
+                "input": [
+                  " bug ",
+                  34
+                ],
+                "expected": "BUG-0034",
+                "actual": "' bug -0034'"
+              }
+            ]
+          },
+          "generation_ms": 2781,
+          "prompt_tokens": 158,
+          "output_tokens": 46
+        }
+      ],
+      "hidden": {
+        "passed": 0,
+        "total": 4,
+        "valid": true,
+        "failures": [
+          {
+            "input": [
+              "  ",
+              7
+            ],
+            "expected": "TASK-0007",
+            "actual": "'  -0007'"
+          },
+          {
+            "input": [
+              "a",
+              10000
+            ],
+            "expected": "A-10000",
+            "actual": "'a-10000'"
+          },
+          {
+            "input": [
+              "Rq",
+              0
+            ],
+            "expected": "RQ-0000",
+            "actual": "'Rq-0000'"
+          },
+          {
+            "input": [
+              "x",
+              999
+            ],
+            "expected": "X-0999",
+            "actual": "'x-0999'"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "issue-key",
+      "arm": "issue_only",
+      "calls": [
+        "run_public_checks",
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def format_issue_key(prefix, number):\n    return f\"{prefix}{number:04d}\"",
+          "public": {
+            "passed": 0,
+            "total": 1,
+            "valid": true,
+            "failures": [
+              {
+                "input": [
+                  " bug ",
+                  34
+                ],
+                "expected": "BUG-0034",
+                "actual": "' bug 0034'"
+              }
+            ]
+          },
+          "generation_ms": 1274,
+          "prompt_tokens": 56,
+          "output_tokens": 24
+        },
+        {
+          "candidate": "def format_issue_key(prefix, number):\n    return f\"{prefix}{number:04d}\"",
+          "public": {
+            "passed": 0,
+            "total": 1,
+            "valid": true,
+            "failures": [
+              {
+                "input": [
+                  " bug ",
+                  34
+                ],
+                "expected": "BUG-0034",
+                "actual": "' bug 0034'"
+              }
+            ]
+          },
+          "generation_ms": 1640,
+          "prompt_tokens": 118,
+          "output_tokens": 24
+        }
+      ],
+      "hidden": {
+        "passed": 0,
+        "total": 4,
+        "valid": true,
+        "failures": [
+          {
+            "input": [
+              "  ",
+              7
+            ],
+            "expected": "TASK-0007",
+            "actual": "'  0007'"
+          },
+          {
+            "input": [
+              "a",
+              10000
+            ],
+            "expected": "A-10000",
+            "actual": "'a10000'"
+          },
+          {
+            "input": [
+              "Rq",
+              0
+            ],
+            "expected": "RQ-0000",
+            "actual": "'Rq0000'"
+          },
+          {
+            "input": [
+              "x",
+              999
+            ],
+            "expected": "X-0999",
+            "actual": "'x0999'"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "priority",
+      "arm": "issue_only",
+      "calls": [
+        "run_public_checks",
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def event_priority(severity, retries):\n    if severity == \"high\":\n        return 1\n    elif severity == \"medium\":\n        return 2\n    elif severity == \"low\":\n        return 3\n    else:\n        return 4",
+          "public": {
+            "passed": 0,
+            "total": 1,
+            "valid": true,
+            "failures": [
+              {
+                "input": [
+                  "high",
+                  1
+                ],
+                "expected": 9,
+                "actual": "1"
+              }
+            ]
+          },
+          "generation_ms": 3095,
+          "prompt_tokens": 51,
+          "output_tokens": 56
+        },
+        {
+          "candidate": "def event_priority(severity, retries):\n    if severity == \"high\":\n        return retries * 10\n    elif severity == \"medium\":\n        return retries * 5\n    elif severity == \"low\":\n        return retries * 2\n    else:\n        return 0",
+          "public": {
+            "passed": 0,
+            "total": 1,
+            "valid": true,
+            "failures": [
+              {
+                "input": [
+                  "high",
+                  1
+                ],
+                "expected": 9,
+                "actual": "10"
+              }
+            ]
+          },
+          "generation_ms": 3373,
+          "prompt_tokens": 101,
+          "output_tokens": 63
+        }
+      ],
+      "hidden": {
+        "passed": 0,
+        "total": 4,
+        "valid": true,
+        "failures": [
+          {
+            "input": [
+              " Medium ",
+              2
+            ],
+            "expected": 6,
+            "actual": "0"
+          },
+          {
+            "input": [
+              "minor",
+              -1
+            ],
+            "expected": 1,
+            "actual": "0"
+          },
+          {
+            "input": [
+              "HIGH",
+              7
+            ],
+            "expected": 11,
+            "actual": "0"
+          },
+          {
+            "input": [
+              "UNKNOWN",
+              3
+            ],
+            "expected": 4,
+            "actual": "0"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "priority",
+      "arm": "mcp_contract",
+      "calls": [
+        "get_contract",
+        "run_public_checks",
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def event_priority(severity, retries):\n    severity = severity.strip().lower()\n    if severity == \"high\":\n        base = 8\n    elif severity == \"medium\":\n        base = 4\n    else:\n        base = 1\n    retries = max(0, min(retries, 3))\n    return f\"{severity} {retries}\"",
+          "public": {
+            "passed": 0,
+            "total": 1,
+            "valid": true,
+            "failures": [
+              {
+                "input": [
+                  "high",
+                  1
+                ],
+                "expected": 9,
+                "actual": "'high 1'"
+              }
+            ]
+          },
+          "generation_ms": 4158,
+          "prompt_tokens": 95,
+          "output_tokens": 79
+        },
+        {
+          "candidate": "def event_priority(severity, retries):\n    severity = severity.strip().lower()\n    if severity == \"high\":\n        base = 8\n    elif severity == \"medium\":\n        base = 4\n    else:\n        base = 1\n    retries = max(0, min(retries, 3))\n    return base + retries",
+          "public": {
+            "passed": 1,
+            "total": 1,
+            "valid": true,
+            "failures": []
+          },
+          "generation_ms": 4072,
+          "prompt_tokens": 148,
+          "output_tokens": 75
+        }
+      ],
+      "hidden": {
+        "passed": 4,
+        "total": 4,
+        "valid": true,
+        "failures": []
+      }
+    },
+    {
+      "task_id": "retry",
+      "arm": "mcp_contract",
+      "calls": [
+        "get_contract",
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def should_retry(code, attempt):\n    return code == 429 or (500 <= code <= 599 and attempt <= 2)",
+          "public": {
+            "passed": 1,
+            "total": 1,
+            "valid": true,
+            "failures": []
+          },
+          "generation_ms": 2372,
+          "prompt_tokens": 88,
+          "output_tokens": 37
+        }
+      ],
+      "hidden": {
+        "passed": 3,
+        "total": 4,
+        "valid": true,
+        "failures": [
+          {
+            "input": [
+              429,
+              -1
+            ],
+            "expected": false,
+            "actual": "True"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "retry",
+      "arm": "issue_only",
+      "calls": [
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def should_retry(code, attempt):\n    return code == 429 and attempt < 3",
+          "public": {
+            "passed": 1,
+            "total": 1,
+            "valid": true,
+            "failures": []
+          },
+          "generation_ms": 1238,
+          "prompt_tokens": 49,
+          "output_tokens": 25
+        }
+      ],
+      "hidden": {
+        "passed": 2,
+        "total": 4,
+        "valid": true,
+        "failures": [
+          {
+            "input": [
+              503,
+              2
+            ],
+            "expected": true,
+            "actual": "False"
+          },
+          {
+            "input": [
+              429,
+              -1
+            ],
+            "expected": false,
+            "actual": "True"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "bucket",
+      "arm": "issue_only",
+      "calls": [
+        "run_public_checks",
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def bucket_count(count):\n    if count < 10:\n        return [count, \"small\"]\n    elif count < 20:\n        return [count, \"medium\"]\n    else:\n        return [count, \"large\"]",
+          "public": {
+            "passed": 0,
+            "total": 1,
+            "valid": true,
+            "failures": [
+              {
+                "input": [
+                  5
+                ],
+                "expected": "small",
+                "actual": "[5, 'small']"
+              }
+            ]
+          },
+          "generation_ms": 2765,
+          "prompt_tokens": 42,
+          "output_tokens": 52
+        },
+        {
+          "candidate": "def bucket_count(count):\n    if count < 10:\n        return \"small\"\n    elif count < 20:\n        return \"medium\"\n    else:\n        return \"large\"",
+          "public": {
+            "passed": 1,
+            "total": 1,
+            "valid": true,
+            "failures": []
+          },
+          "generation_ms": 2520,
+          "prompt_tokens": 93,
+          "output_tokens": 43
+        }
+      ],
+      "hidden": {
+        "passed": 2,
+        "total": 4,
+        "valid": true,
+        "failures": [
+          {
+            "input": [
+              0
+            ],
+            "expected": "none",
+            "actual": "'small'"
+          },
+          {
+            "input": [
+              -3
+            ],
+            "expected": "none",
+            "actual": "'small'"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "bucket",
+      "arm": "mcp_contract",
+      "calls": [
+        "get_contract",
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def bucket_count(count):\n    if count <= 0:\n        return 'none'\n    elif count <= 9:\n        return 'small'\n    elif count <= 99:\n        return 'medium'\n    else:\n        return 'large'",
+          "public": {
+            "passed": 1,
+            "total": 1,
+            "valid": true,
+            "failures": []
+          },
+          "generation_ms": 2878,
+          "prompt_tokens": 90,
+          "output_tokens": 54
+        }
+      ],
+      "hidden": {
+        "passed": 4,
+        "total": 4,
+        "valid": true,
+        "failures": []
+      }
+    },
+    {
+      "task_id": "remaining",
+      "arm": "mcp_contract",
+      "calls": [
+        "get_contract",
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def minutes_remaining(deadline, elapsed):\n    return (deadline - elapsed) // 60",
+          "public": {
+            "passed": 1,
+            "total": 1,
+            "valid": true,
+            "failures": []
+          },
+          "generation_ms": 1928,
+          "prompt_tokens": 83,
+          "output_tokens": 24
+        }
+      ],
+      "hidden": {
+        "passed": 3,
+        "total": 4,
+        "valid": true,
+        "failures": [
+          {
+            "input": [
+              5,
+              10
+            ],
+            "expected": 0,
+            "actual": "-1"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "remaining",
+      "arm": "issue_only",
+      "calls": [
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def minutes_remaining(deadline, elapsed):\n    return (deadline - elapsed) // 60",
+          "public": {
+            "passed": 1,
+            "total": 1,
+            "valid": true,
+            "failures": []
+          },
+          "generation_ms": 1244,
+          "prompt_tokens": 51,
+          "output_tokens": 24
+        }
+      ],
+      "hidden": {
+        "passed": 3,
+        "total": 4,
+        "valid": true,
+        "failures": [
+          {
+            "input": [
+              5,
+              10
+            ],
+            "expected": 0,
+            "actual": "-1"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "status",
+      "arm": "issue_only",
+      "calls": [
+        "run_public_checks",
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def normalize_status(status):\n    if status == \"Done\":\n        return [\"Done\"]\n    elif status == \"closed\":\n        return [\"closed\"]\n    else:\n        return [\"Unknown\"]",
+          "public": {
+            "passed": 0,
+            "total": 1,
+            "valid": true,
+            "failures": [
+              {
+                "input": [
+                  " Done "
+                ],
+                "expected": "closed",
+                "actual": "['Unknown']"
+              }
+            ]
+          },
+          "generation_ms": 2283,
+          "prompt_tokens": 43,
+          "output_tokens": 41
+        },
+        {
+          "candidate": "def normalize_status(status):\n    if status == \"Done\":\n        return \"closed\"\n    else:\n        return \"Unknown\"",
+          "public": {
+            "passed": 0,
+            "total": 1,
+            "valid": true,
+            "failures": [
+              {
+                "input": [
+                  " Done "
+                ],
+                "expected": "closed",
+                "actual": "'Unknown'"
+              }
+            ]
+          },
+          "generation_ms": 1755,
+          "prompt_tokens": 93,
+          "output_tokens": 29
+        }
+      ],
+      "hidden": {
+        "passed": 0,
+        "total": 4,
+        "valid": true,
+        "failures": [
+          {
+            "input": [
+              "REOPENED"
+            ],
+            "expected": "active",
+            "actual": "'Unknown'"
+          },
+          {
+            "input": [
+              "complete"
+            ],
+            "expected": "closed",
+            "actual": "'Unknown'"
+          },
+          {
+            "input": [
+              ""
+            ],
+            "expected": "unknown",
+            "actual": "'Unknown'"
+          },
+          {
+            "input": [
+              "pending"
+            ],
+            "expected": "unknown",
+            "actual": "'Unknown'"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "status",
+      "arm": "mcp_contract",
+      "calls": [
+        "get_contract",
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def normalize_status(status):\n    status = status.strip().lower()\n    if status == 'done' or status == 'complete':\n        return 'closed'\n    elif status == 'open' or status == 'reopened':\n        return 'active'\n    else:\n        return 'unknown'",
+          "public": {
+            "passed": 1,
+            "total": 1,
+            "valid": true,
+            "failures": []
+          },
+          "generation_ms": 3380,
+          "prompt_tokens": 83,
+          "output_tokens": 62
+        }
+      ],
+      "hidden": {
+        "passed": 4,
+        "total": 4,
+        "valid": true,
+        "failures": []
+      }
+    },
+    {
+      "task_id": "delay",
+      "arm": "mcp_contract",
+      "calls": [
+        "get_contract",
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def retry_delay(attempt):\n    return max(0, min(attempt, 4)) * 2 + 1",
+          "public": {
+            "passed": 1,
+            "total": 1,
+            "valid": true,
+            "failures": []
+          },
+          "generation_ms": 2021,
+          "prompt_tokens": 72,
+          "output_tokens": 30
+        }
+      ],
+      "hidden": {
+        "passed": 4,
+        "total": 4,
+        "valid": true,
+        "failures": []
+      }
+    },
+    {
+      "task_id": "delay",
+      "arm": "issue_only",
+      "calls": [
+        "run_public_checks",
+        "run_public_checks"
+      ],
+      "attempts": [
+        {
+          "candidate": "def retry_delay(attempt):\n    return f\"{attempt} seconds\"",
+          "public": {
+            "passed": 0,
+            "total": 1,
+            "valid": true,
+            "failures": [
+              {
+                "input": [
+                  1
+                ],
+                "expected": 3,
+                "actual": "'1 seconds'"
+              }
+            ]
+          },
+          "generation_ms": 924,
+          "prompt_tokens": 41,
+          "output_tokens": 18
+        },
+        {
+          "candidate": "def retry_delay(attempt):\n    return f\"{attempt} seconds\"",
+          "public": {
+            "passed": 0,
+            "total": 1,
+            "valid": true,
+            "failures": [
+              {
+                "input": [
+                  1
+                ],
+                "expected": 3,
+                "actual": "'1 seconds'"
+              }
+            ]
+          },
+          "generation_ms": 1188,
+          "prompt_tokens": 90,
+          "output_tokens": 18
+        }
+      ],
+      "hidden": {
+        "passed": 0,
+        "total": 4,
+        "valid": true,
+        "failures": [
+          {
+            "input": [
+              0
+            ],
+            "expected": 1,
+            "actual": "'0 seconds'"
+          },
+          {
+            "input": [
+              4
+            ],
+            "expected": 9,
+            "actual": "'4 seconds'"
+          },
+          {
+            "input": [
+              9
+            ],
+            "expected": 9,
+            "actual": "'9 seconds'"
+          },
+          {
+            "input": [
+              -5
+            ],
+            "expected": 1,
+            "actual": "'-5 seconds'"
+          }
+        ]
+      }
+    }
+  ]
+}
