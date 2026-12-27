@@ -42,3 +42,5 @@ A ready disposition is an invitation for human review.
 
 Retained MCP-ready tasks: bucket, delay, priority, status.
 New MCP-ready tasks: none.
+
+The candidate trace is identical to the baseline, so this run adds no new evidence.

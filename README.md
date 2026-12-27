@@ -8,10 +8,10 @@ From the project root on Linux or WSL, use Python 3.12. The following commands u
 
 ```sh
 python check_gate.py evidence/live-result.json
-python release_review.py evidence/live-result.json --baseline evidence/live-result.json --output review.json --markdown review.md
+python release_review.py candidate/trace.json --baseline evidence/live-result.json --output review.json --markdown review.md
 ```
 
-Open [the included review](evidence/verified-release-review.md) for the per-task results and available review candidates. The JSON contains the same queue, the baseline comparison, and trace and fixture fingerprints. The self-comparison demonstrates baseline retention. To compare an actual candidate capture, replace the first positional filename with the new trace and keep the archived trace as the baseline.
+Open [the included review](evidence/verified-release-review.md) for the per-task results and available review candidates. The JSON contains the same queue, the baseline comparison, and trace and fixture fingerprints. `evidence/live-result.json` is the approved baseline and `candidate/trace.json` is the capture under review. The committed candidate is currently a copy of the baseline, and the review says so. To review a new capture, replace `candidate/trace.json`. Both commands refuse to use one file as its own baseline.
 
 To run all tests, including the real MCP stdio tests, install the pinned Python dependencies and run the suite.
 
@@ -35,6 +35,8 @@ The host invokes the same public checker for both arms. A public failure permits
 `release_review.py` builds review rows from the replayed checks. A valid public and held-out pass is **ready for human review**. A valid run with a failed assertion **requires revision**. An invalid or failed evaluator result leaves the **checks incomplete**. The published report contains counts, dispositions, and captured timing. Candidate source, prompts, and held-out inputs are excluded from that report. The raw archive remains the input for code replay.
 
 The baseline check in both entry points preserves every previously review-ready MCP task and the MCP arm’s overall full held-out pass count. This catches a task that regresses while another one improves and keeps the overall count flat. A ready disposition always hands off to a person for review.
+
+GitHub Actions gates `candidate/trace.json` on every push and pull request. A pull request is compared with the baseline on its target branch, so it cannot lower its own bar by editing the baseline. Changing the fixtures or the approved baseline therefore needs a deliberate push to the target branch.
 
 ## Results from the captured run
 

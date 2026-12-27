@@ -100,6 +100,13 @@ def require_ready_tasks(candidate, baseline):
         raise ValueError("Task-level regressions: " + ", ".join(regressions))
 
 
+def load_baseline(path, candidate_path):
+    """Replay a baseline trace, refusing a comparison of one file with itself."""
+    if path.resolve() == candidate_path.resolve():
+        raise ValueError("Baseline must be a different file from the candidate trace")
+    return verify_report(path)
+
+
 def compare_baseline(candidate, baseline):
     def ready(report):
         return {
@@ -116,6 +123,7 @@ def compare_baseline(candidate, baseline):
         raise ValueError("MCP arm failed to retain baseline task pass count")
     return {
         "baseline_trace_sha256": baseline["trace_sha256"],
+        "identical_to_candidate": candidate["trace_sha256"] == baseline["trace_sha256"],
         "retained_mcp_ready_tasks": sorted(previous),
         "new_mcp_ready_tasks": sorted(current - previous),
     }
@@ -124,8 +132,7 @@ def compare_baseline(candidate, baseline):
 def verify(path, baseline=None):
     report = verify_report(path)
     if baseline is not None:
-        prior = report if baseline.resolve() == path.resolve() else verify_report(baseline)
-        compare_baseline(report, prior)
+        compare_baseline(report, load_baseline(baseline, path))
     return report["summary"]
 
 

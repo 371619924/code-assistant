@@ -1,17 +1,20 @@
 import copy
 import json
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 from check_gate import compare_baseline, verify_report
-from evaluator import FIXTURE_SHA256
-from harness import TRACE_VERSION
+from evaluator import FIXTURE_SHA256, TASKS, score
+from harness import TRACE_VERSION, paired_summary, thompson_replay
 from release_review import build_review, markdown
 
 
-ARCHIVE = Path(__file__).resolve().parents[1] / "evidence/live-result.json"
+ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE = ROOT / "evidence/live-result.json"
 
 
 class ReplayTests(unittest.TestCase):
@@ -69,7 +72,7 @@ class ReplayTests(unittest.TestCase):
     def test_versioned_review_replays_all_attempts_and_keeps_report_source_free(self):
         self.trace.update(schema_version=TRACE_VERSION, fixture_sha256=FIXTURE_SHA256)
         path = self.save()
-        result = build_review(path, path)
+        result = build_review(path, ARCHIVE)
         verified = result["verification"]
         self.assertEqual(verified["fixture_binding"], "fingerprint_verified")
         self.assertEqual(verified["public_drafts_replayed"], 24)
@@ -94,3 +97,44 @@ class ReplayTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "Task-level regressions: delay"):
             compare_baseline(candidate, baseline)
+
+    def save_regressed_delay(self):
+        """Save a trace whose evidence is self-consistent but whose delay task got worse."""
+        source = "def retry_delay(attempt):\n    return attempt * 2 + 1"
+        task = TASKS["delay"]
+        row = next(r for r in self.trace["runs"] if (r["task_id"], r["arm"]) == ("delay", "mcp_contract"))
+        row["attempts"][0].update(candidate=source, public=score(task, source, "public"))
+        row["hidden"] = score(task, source, "hidden")
+        self.trace["summary"] = paired_summary(self.trace["runs"])
+        self.trace["summary"]["offline_thompson_replay"] = thompson_replay(self.trace["runs"])
+        return self.save()
+
+    def run_cli(self, script, *args):
+        return subprocess.run([sys.executable, str(ROOT / script), *map(str, args)], capture_output=True, text=True)
+
+    def test_both_commands_fail_on_a_consistent_regression(self):
+        path = self.save_regressed_delay()
+        verify_report(path)  # Valid on its own: only the baseline exposes the regression.
+        output = path.with_name("review.json")
+        for script, extra in (("check_gate.py", ()), ("release_review.py", ("--output", output))):
+            with self.subTest(script=script):
+                result = self.run_cli(script, path, "--baseline", ARCHIVE, *extra)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("Task-level regressions: delay", result.stderr)
+        self.assertFalse(output.exists())
+
+    def test_both_commands_reject_a_trace_as_its_own_baseline(self):
+        path = self.save()
+        output = path.with_name("review.json")
+        for script, extra in (("check_gate.py", ()), ("release_review.py", ("--output", output))):
+            with self.subTest(script=script):
+                result = self.run_cli(script, path, "--baseline", path, *extra)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("Baseline must be a different file", result.stderr)
+
+    def test_review_says_when_candidate_and_baseline_are_identical(self):
+        path = self.trace_path
+        path.write_bytes(ARCHIVE.read_bytes())
+        self.assertIn("adds no new evidence", markdown(build_review(path, ARCHIVE)))
+        self.trace["note"] = "another capture"
+        self.assertNotIn("adds no new evidence", markdown(build_review(self.save(), ARCHIVE)))

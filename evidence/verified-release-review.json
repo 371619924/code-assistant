@@ -54,6 +54,7 @@
   },
   "baseline": {
     "baseline_trace_sha256": "ec43dfc075fbee43498f9003fed2022500cc98065ec7884e9e80f3f8a4d86a5f",
+    "identical_to_candidate": true,
     "retained_mcp_ready_tasks": [
       "bucket",
       "delay",

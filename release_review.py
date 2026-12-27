@@ -6,7 +6,7 @@ import json
 from math import ceil, isfinite
 from pathlib import Path
 
-from check_gate import compare_baseline, require_ready_tasks, review_status, verify_report
+from check_gate import compare_baseline, load_baseline, require_ready_tasks, review_status, verify_report
 from harness import ARMS, complete
 
 
@@ -110,6 +110,8 @@ def markdown(payload):
         newly_ready = ", ".join(baseline["new_mcp_ready_tasks"]) or "none"
         lines.extend(["", "## Baseline comparison", "", f"Retained MCP-ready tasks: {retained}.",
                       f"New MCP-ready tasks: {newly_ready}."])
+        if baseline["identical_to_candidate"]:
+            lines.extend(["", "The candidate trace is identical to the baseline, so this run adds no new evidence."])
     return "\n".join(lines) + "\n"
 
 
@@ -117,8 +119,7 @@ def build_review(path, baseline=None):
     report = verify_report(path)
     comparison = None
     if baseline is not None:
-        prior = report if baseline.resolve() == path.resolve() else verify_report(baseline)
-        comparison = compare_baseline(report, prior)
+        comparison = compare_baseline(report, load_baseline(baseline, path))
     rows = [metadata(row) for row in report["runs"]]
     return {
         "scope": "paired fixture replay; human review queue",
