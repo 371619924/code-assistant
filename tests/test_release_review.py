@@ -1,6 +1,6 @@
 import unittest
 
-from release_review import metadata, no_task_regression
+from release_review import exact_paired_p, metadata, no_task_regression
 
 
 def example():
@@ -39,6 +39,12 @@ class ReleaseReviewTests(unittest.TestCase):
         formerly_passing = {**original, "status": "revision_required"}
         with self.assertRaisesRegex(ValueError, "slug"):
             no_task_regression([newly_passing, formerly_passing], [original])
+
+    def test_exact_paired_p_uses_only_discordant_tasks(self):
+        self.assertEqual(exact_paired_p(0, 0), 1.0)
+        self.assertEqual(exact_paired_p(2, 2), 1.0)
+        self.assertEqual(exact_paired_p(4, 0), 0.125)
+        self.assertEqual(exact_paired_p(0, 6), 0.03125)
 
 
 if __name__ == "__main__":

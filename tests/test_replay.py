@@ -82,6 +82,7 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(result["baseline"]["retained_mcp_ready_tasks"], ["bucket", "delay", "priority", "status"])
         rendered = markdown(result)
         self.assertIn("| Held-out assertions passed | 10/32 | 24/32 |", rendered)
+        self.assertIn("p = 0.125", rendered)
         self.assertIn("## Human review queue", rendered)
         serialized = json.dumps(result)
         self.assertNotIn('"candidate"', serialized)
