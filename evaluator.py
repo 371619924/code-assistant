@@ -2,6 +2,7 @@
 import ast
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -87,6 +88,8 @@ def score_locally(task, source, split):
 
 
 def score(task, source, split):
+    if os.name == "nt":
+        raise OSError("The evaluator needs POSIX resource limits; run it on Linux or WSL")
     if len(source) > 2500:
         return {"passed": 0, "total": len(task[split]), "valid": False, "error": "Candidate too large"}
     try:

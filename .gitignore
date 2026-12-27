@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+node_modules/
+/run.json
+/review.json
+/review.md
