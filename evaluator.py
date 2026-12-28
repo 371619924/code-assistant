@@ -26,11 +26,16 @@ NODES = (
 
 
 def source_text(raw):
+    # Extract the code from a Markdown code block, or return the raw text.
     fenced = re.search(r"```(?:python)?\s*\n?(.*?)```", raw, flags=re.S | re.I)
     return (fenced.group(1) if fenced else raw).strip()
 
 
 def candidate_function(task, source):
+    # Check model-written code against an allowlist, then load its function.
+    #
+    # The code is parsed into a syntax tree first. Anything outside the allowed
+    # syntax, calls, size or signature raises ValueError before the code runs.
     if len(source) > 2500:
         raise ValueError("Candidate too large")
     tree = ast.parse(source)
@@ -71,6 +76,9 @@ def candidate_function(task, source):
 
 
 def score_locally(task, source, split):
+    # Run one candidate on the public or hidden cases and count the passes.
+    #
+    # Both the type and the value must match. Rejected code is marked invalid.
     cases = task[split]
     try:
         function = candidate_function(task, source)
@@ -88,6 +96,10 @@ def score_locally(task, source, split):
 
 
 def score(task, source, split):
+    # Score a candidate in a separate process with a two-second timeout.
+    #
+    # The child process runs this file and limits its own CPU time and memory.
+    # A crash or timeout is returned as an invalid result, not raised.
     if os.name == "nt":
         raise OSError("The evaluator needs POSIX resource limits; run it on Linux or WSL")
     if len(source) > 2500:

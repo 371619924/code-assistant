@@ -11,6 +11,7 @@ from harness import ARMS, complete
 
 
 def metadata(row):
+    # Reduce a run to counts, timing and status, leaving out code and test inputs.
     drafts = row["attempts"]
     public = drafts[-1]["public"]
     held_out = row["hidden"]
@@ -32,7 +33,9 @@ def metadata(row):
 
 
 def no_task_regression(candidate, baseline):
+    # Raise if a task that was ready in the baseline rows is no longer ready.
     def ready(rows):
+        # Return the IDs of the contract-arm rows that are ready for review.
         return {
             row["task_id"] for row in rows
             if row["arm"] == "mcp_contract" and row["status"] == "ready_for_human_review"
@@ -42,6 +45,7 @@ def no_task_regression(candidate, baseline):
 
 
 def summarize(rows):
+    # Add up scores, statuses, drafts and p95 generation time for each arm.
     output = {}
     for arm in ARMS:
         group = [row for row in rows if row["arm"] == arm]
@@ -60,13 +64,14 @@ def summarize(rows):
 
 
 def exact_paired_p(left_only, right_only):
-    """Two-sided exact McNemar test on the tasks that only one arm passed."""
+    # Two-sided exact McNemar test on the tasks that only one arm passed.
     discordant = left_only + right_only
     tail = sum(comb(discordant, k) for k in range(min(left_only, right_only) + 1))
     return min(1.0, 2 * tail / 2**discordant)
 
 
 def markdown(payload):
+    # Format the review data as a Markdown report for people to read.
     rows = payload["queue"]
     paired = payload["paired_results"]
     lines = [
@@ -125,6 +130,9 @@ def markdown(payload):
 
 
 def build_review(path, baseline=None):
+    # Verify a trace and collect everything the report needs.
+    #
+    # If a baseline is given, a task-level regression raises ValueError.
     report = verify_report(path)
     comparison = None
     if baseline is not None:
@@ -151,6 +159,7 @@ def build_review(path, baseline=None):
 
 
 def main():
+    # Command-line entry point: verify a trace and write the review files.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
     parser.add_argument("--baseline", type=Path)

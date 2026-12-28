@@ -7,9 +7,11 @@ from evaluator import TASKS, score
 
 
 def make_server(scope):
+    # Create an MCP server that serves only the task named by scope.
     server = FastMCP("Scoped delivery context")
 
     def task_for(task_id):
+        # Return the task, or raise if it is outside this session's scope.
         if scope != task_id:
             raise ValueError("This MCP session is scoped to one task")
         return TASKS[task_id]

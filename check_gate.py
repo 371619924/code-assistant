@@ -11,10 +11,15 @@ from harness import ARMS, MAX_DRAFTS, TRACE_VERSION, complete, paired_summary, t
 
 
 def exact_match(actual, recorded):
+    # Compare two JSON values, ignoring the order of dictionary keys.
     return json.dumps(actual, sort_keys=True) == json.dumps(recorded, sort_keys=True)
 
 
 def review_status(public, hidden):
+    # Turn public and held-out results into a review decision.
+    #
+    # Invalid checks are incomplete, full passes are ready for a person to
+    # review, and everything else needs revision.
     if public["valid"] is not True or hidden["valid"] is not True:
         return "checks_incomplete"
     if complete(public) and complete(hidden):
@@ -23,6 +28,10 @@ def review_status(public, hidden):
 
 
 def verify_run(row):
+    # Re-run one saved run and confirm that its recorded results are true.
+    #
+    # Checks the draft count, tool order, timings, and public and held-out
+    # scores. Raises ValueError at the first mismatch.
     task_id, arm = row["task_id"], row["arm"]
     task = TASKS[task_id]
     label = f"{task_id} ({arm})"
@@ -95,20 +104,26 @@ def verify_report(path):
 
 
 def require_ready_tasks(candidate, baseline):
+    # Raise if any task that was ready in the baseline is no longer ready.
     regressions = sorted(baseline - candidate)
     if regressions:
         raise ValueError("Task-level regressions: " + ", ".join(regressions))
 
 
 def load_baseline(path, candidate_path):
-    """Replay a baseline trace, refusing a comparison of one file with itself."""
+    # Replay a baseline trace, refusing a comparison of one file with itself.
     if path.resolve() == candidate_path.resolve():
         raise ValueError("Baseline must be a different file from the candidate trace")
     return verify_report(path)
 
 
 def compare_baseline(candidate, baseline):
+    # Fail on a regression, otherwise describe what changed.
+    #
+    # Tasks are compared one by one because an unchanged total can hide a task
+    # that broke while another improved.
     def ready(report):
+        # Return the IDs of the contract-arm tasks that are ready for review.
         return {
             row["task_id"]
             for row in report["runs"]
@@ -130,6 +145,7 @@ def compare_baseline(candidate, baseline):
 
 
 def verify(path, baseline=None):
+    # Verify a trace, compare it with a baseline if given, and return its summary.
     report = verify_report(path)
     if baseline is not None:
         compare_baseline(report, load_baseline(baseline, path))
@@ -137,6 +153,7 @@ def verify(path, baseline=None):
 
 
 def main():
+    # Command-line entry point: check a trace and print its summary.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
     parser.add_argument("--baseline", type=Path)

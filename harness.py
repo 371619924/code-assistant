@@ -16,6 +16,7 @@ SERVER = Path(__file__).with_name("mcp_context.py")
 
 
 def unpack(result):
+    # Return the data inside an MCP tool result, or raise if the tool failed.
     if result.isError:
         raise RuntimeError("MCP tool failed: " + str(result.content))
     if result.structuredContent is not None:
@@ -24,6 +25,10 @@ def unpack(result):
 
 
 def build_prompt(task, contract=None, feedback=None):
+    # Build the text sent to the model.
+    #
+    # Every prompt has the signature, issue and public example. The repository
+    # rules (contract) and the feedback from a failed draft are added when given.
     parts = [
         "Implement def " + task["signature"] + ":",
         task["issue"],
@@ -38,10 +43,15 @@ def build_prompt(task, contract=None, feedback=None):
 
 
 def complete(check):
+    # Return True when a check ran properly and passed every case.
     return check["valid"] is True and check["total"] > 0 and check["passed"] == check["total"]
 
 
 async def attempt(session, client, endpoint, task, arm):
+    # Run one task under one arm and return its full record.
+    #
+    # The model gets up to MAX_DRAFTS drafts and sees only public test feedback.
+    # Held-out cases run after the loop, so their results never reach the model.
     calls = []
     contract = None
     if arm == "mcp_contract":
@@ -70,10 +80,14 @@ async def attempt(session, client, endpoint, task, arm):
 
 
 def reward(run):
+    # Score a run as 1 if it passed every held-out case, otherwise 0.
     return int(complete(run["hidden"]))
 
 
 def paired_summary(runs):
+    # Compare the two arms task by task.
+    #
+    # Raises ValueError if a task is repeated in an arm or missing from one of them.
     paired = {key: {} for key in ARMS}
     for run in runs:
         if run["task_id"] in paired[run["arm"]]:
@@ -89,6 +103,10 @@ def paired_summary(runs):
 
 
 def thompson_replay(runs, seed=42, episodes=200):
+    # Simulate a policy that learns which arm to choose, using saved rewards.
+    #
+    # Each arm starts with a uniform Beta prior. The policy samples from both,
+    # picks the higher value and updates only that arm. No model is called.
     by_case = {arm: {} for arm in ARMS}
     for run in runs:
         by_case[run["arm"]][run["task_id"]] = reward(run)
@@ -112,6 +130,10 @@ def thompson_replay(runs, seed=42, episodes=200):
 
 
 async def evaluate(endpoint, output):
+    # Run every task under both arms and save the trace as JSON.
+    #
+    # Each task gets its own MCP session. The arm that goes first alternates
+    # between tasks so that neither arm always benefits from the order.
     import httpx
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
